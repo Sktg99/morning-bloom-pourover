@@ -6,36 +6,31 @@
   <title>Printable V60 Brew Cheat Sheet — Morning Bloom</title>
   <meta name="description" content="Your personalized, print-ready V60 pour-over coffee ratio table, four-stage pour schedule, and quick dial-in reference card." />
 
-  <!-- =====================================================================
-       Google Tag (gtag.js) — Google Ads Conversion + GA4 Purchase Event
-       Replace the 3 placeholders below with your own tag IDs:
-         1. AW-XXXXXXXXX      -> Your Google Ads Tag ID
-         2. CONVERSION_LABEL  -> Your Google Ads Conversion Label
-         3. G-YYYYYYYYYY      -> Your GA4 Measurement ID
-       ===================================================================== -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
+  <!-- Google Tag (GTM-PR2Q5RWJ -> AW-11469434450) + Conversion Event -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PR2Q5RWJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
-    // Base Google Tag configs (Google Ads + GA4)
-    gtag('config', 'AW-XXXXXXXXX');
-    gtag('config', 'G-YYYYYYYYYY');
+    // Base Google Tag config
+    gtag('config', 'AW-11469434450');
+    // Optional GA4 Measurement ID — uncomment once created:
+    // gtag('config', 'G-YYYYYYYYYY');
 
     // Generate a unique Reference / Transaction ID for this sheet view
     const LAB_ORDER_ID = 'LAB-TEST-' + Date.now();
     const LAB_EVENT_ISO_TIME = new Date().toISOString();
 
-    // 1) Google Ads manual conversion event snippet
+    // 1) Google Ads manual conversion event snippet (replace CONVERSION_LABEL)
     gtag('event', 'conversion', {
-      'send_to': 'AW-XXXXXXXXX/CONVERSION_LABEL',
+      'send_to': 'AW-11469434450/CONVERSION_LABEL',
       'value': 1.0,
       'currency': 'USD',
       'transaction_id': LAB_ORDER_ID
     });
 
-    // 2) GA4 purchase event
+    // 2) GA4 purchase event (activates once GA4 Measurement ID is configured)
     gtag('event', 'purchase', {
       'transaction_id': LAB_ORDER_ID,
       'value': 1.0,
@@ -50,13 +45,13 @@
     });
 
     // Exposed so this page can display the reference ID and hide the setup reminder
-    // automatically once real tag IDs are configured.
+    // automatically once CONVERSION_LABEL is replaced.
     window.MORNING_BLOOM_EVENT = {
       orderId: LAB_ORDER_ID,
       timestamp: LAB_EVENT_ISO_TIME,
-      adsTagId: 'AW-XXXXXXXXX',
-      conversionSendTo: 'AW-XXXXXXXXX/CONVERSION_LABEL',
-      ga4Id: 'G-YYYYYYYYYY'
+      adsTagId: 'AW-11469434450',
+      conversionSendTo: 'AW-11469434450/CONVERSION_LABEL',
+      ga4Id: ''
     };
   </script>
 
