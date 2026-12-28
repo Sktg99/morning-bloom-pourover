@@ -1,0 +1,11 @@
+# Optional Render Blueprint (https://render.com/docs/blueprint-spec)
+# You can also deploy manually via New -> Static Site with Publish Directory "."
+services:
+  - type: web
+    name: morning-bloom-pourover
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

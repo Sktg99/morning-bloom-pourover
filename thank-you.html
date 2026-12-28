@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable V60 Brew Cheat Sheet — Morning Bloom</title>
+  <meta name="description" content="Your personalized, print-ready V60 pour-over coffee ratio table, four-stage pour schedule, and quick dial-in reference card." />
+
+  <!-- =====================================================================
+       Google Tag (gtag.js) — Google Ads Conversion + GA4 Purchase Event
+       Replace the 3 placeholders below with your own tag IDs:
+         1. AW-XXXXXXXXX      -> Your Google Ads Tag ID
+         2. CONVERSION_LABEL  -> Your Google Ads Conversion Label
+         3. G-YYYYYYYYYY      -> Your GA4 Measurement ID
+       ===================================================================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    // Base Google Tag configs (Google Ads + GA4)
+    gtag('config', 'AW-XXXXXXXXX');
+    gtag('config', 'G-YYYYYYYYYY');
+
+    // Generate a unique Reference / Transaction ID for this sheet view
+    const LAB_ORDER_ID = 'LAB-TEST-' + Date.now();
+    const LAB_EVENT_ISO_TIME = new Date().toISOString();
+
+    // 1) Google Ads manual conversion event snippet
+    gtag('event', 'conversion', {
+      'send_to': 'AW-XXXXXXXXX/CONVERSION_LABEL',
+      'value': 1.0,
+      'currency': 'USD',
+      'transaction_id': LAB_ORDER_ID
+    });
+
+    // 2) GA4 purchase event
+    gtag('event', 'purchase', {
+      'transaction_id': LAB_ORDER_ID,
+      'value': 1.0,
+      'currency': 'USD',
+      'items': [{
+        'item_id': 'v60-cheat-sheet',
+        'item_name': 'V60 Pour-Over Brew Cheat Sheet',
+        'item_category': 'Brewing Guide',
+        'price': 1.0,
+        'quantity': 1
+      }]
+    });
+
+    // Exposed so this page can display the reference ID and hide the setup reminder
+    // automatically once real tag IDs are configured.
+    window.MORNING_BLOOM_EVENT = {
+      orderId: LAB_ORDER_ID,
+      timestamp: LAB_EVENT_ISO_TIME,
+      adsTagId: 'AW-XXXXXXXXX',
+      conversionSendTo: 'AW-XXXXXXXXX/CONVERSION_LABEL',
+      ga4Id: 'G-YYYYYYYYYY'
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M5 7h20l-6.5 13h-7L5 7Z' stroke='%23b34d2a' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M23.5 10h2.5a3 3 0 0 1 0 6h-4.5' stroke='%23b34d2a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M9 24h14M16 20v4' stroke='%23b34d2a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="/" class="brand" id="sheet-nav-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 7h20l-6.5 13h-7L5 7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M23.5 10h2.5a3 3 0 0 1 0 6h-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M9 24h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M16 20v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Morning Bloom</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Secondary navigation">
+        <a href="/" id="sheet-back-top">&larr; Back to Pour-Over Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sheet-page">
+    <div class="container">
+      <!-- Auto-hidden once AW-XXXXXXXXX and CONVERSION_LABEL are replaced with real IDs -->
+      <aside class="setup-notice no-print" id="tag-setup-notice" hidden>
+        <strong>Tag Setup Reminder:</strong> Placeholder IDs are still active (<code id="notice-missing-list"></code>).
+        After connecting this site to Render and creating your manual conversion action in Google Ads, replace those placeholders in <code>index.html</code> and <code>thank-you.html</code> (see <code>README.md</code>) and push to redeploy &mdash; this banner will hide automatically.
+      </aside>
+
+      <div class="sheet-header">
+        <div>
+          <p class="eyebrow">Kitchen Reference Card</p>
+          <h1>V60 Pour-Over Brew Cheat Sheet</h1>
+          <p class="lead" id="sheet-subtitle">
+            Personalized for 15g coffee &middot; 240g water (1:16) &middot; Light Roast (94&deg;C / 201&deg;F)
+          </p>
+        </div>
+
+        <div class="sheet-actions no-print">
+          <button type="button" class="btn btn-primary" id="btn-print-sheet">Print / Save PDF</button>
+          <a href="/" class="btn btn-secondary" id="btn-back-guide">&larr; Back to Guide</a>
+        </div>
+      </div>
+
+      <!-- Reference / Order ID Strip -->
+      <section class="ref-bar" aria-label="Sheet reference information">
+        <div class="ref-meta">
+          <div>
+            <span class="ref-label">Reference / Order ID</span>
+            <span class="ref-value" id="order-id-display">LAB-TEST-LOADING</span>
+          </div>
+          <div>
+            <span class="ref-label">Generated (UTC)</span>
+            <span class="ref-value" id="order-time-display">&mdash;</span>
+          </div>
+        </div>
+        <div class="no-print" style="display: flex; align-items: center;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-order-id">Copy Reference ID</button>
+          <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">Copied</span>
+        </div>
+      </section>
+
+      <!-- Two-Column Printable Cheat Sheet -->
+      <div class="sheet-grid">
+        <section class="surface-card" aria-labelledby="sheet-pour-heading">
+          <p class="eyebrow">Your Selected Brew</p>
+          <h2 id="sheet-pour-heading" style="font-size: 1.45rem; margin-bottom: 16px;">Four-Stage Pour Schedule</h2>
+
+          <ol class="stage-list">
+            <li class="stage-item">
+              <span class="stage-time">0:00&ndash;0:45</span>
+              <div>
+                <p class="stage-title">Bloom &amp; Gentle Swirl</p>
+                <p class="stage-desc">Saturate all grounds evenly (3&times; coffee dose) and let CO&#8322; release.</p>
+              </div>
+              <span class="stage-weight" id="sheet-stage-0">45g</span>
+            </li>
+            <li class="stage-item">
+              <span class="stage-time">0:45&ndash;1:25</span>
+              <div>
+                <p class="stage-title">First Spiral Pour</p>
+                <p class="stage-desc">Steady concentric spirals to 60% of total brew water.</p>
+              </div>
+              <span class="stage-weight" id="sheet-stage-1">144g</span>
+            </li>
+            <li class="stage-item">
+              <span class="stage-time">1:25&ndash;2:05</span>
+              <div>
+                <p class="stage-title">Second Pour</p>
+                <p class="stage-desc">Center-biased slow pour to 82% of total brew water.</p>
+              </div>
+              <span class="stage-weight" id="sheet-stage-2">197g</span>
+            </li>
+            <li class="stage-item">
+              <span class="stage-time">2:05&ndash;3:00</span>
+              <div>
+                <p class="stage-title">Final Pour &amp; Drawdown</p>
+                <p class="stage-desc">Top up to 100%, one gentle swirl to flatten the bed, finish near 3:00.</p>
+              </div>
+              <span class="stage-weight" id="sheet-stage-3">240g</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="surface-card" aria-labelledby="sheet-dialin-heading">
+          <p class="eyebrow">Quick Adjustments</p>
+          <h2 id="sheet-dialin-heading" style="font-size: 1.45rem; margin-bottom: 12px;">Dial-In &amp; Water Temperature Cues</h2>
+
+          <ul class="cue-list">
+            <li><strong>Water Temperature by Roast:</strong> Light <code>94&deg;C / 201&deg;F</code> &middot; Medium <code>92&deg;C / 198&deg;F</code> &middot; Dark <code>88&deg;C / 190&deg;F</code>.</li>
+            <li><strong>Cup tastes sour or watery?</strong> Grind 1&ndash;2 clicks finer or raise water temp by 2&deg;C.</li>
+            <li><strong>Cup tastes bitter, hollow, or dry?</strong> Grind 2 clicks coarser, pour lower, or cool water slightly.</li>
+            <li><strong>Drawdown stalls past 3:45?</strong> Swirl less aggressively during early pours so fines stay suspended in the bed rather than clogging the tip.</li>
+            <li><strong>Filter Prep:</strong> Always rinse white bleached V60 papers with hot water first to preheat the ceramic cone and remove papery notes.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Full Multi-Serving Ratio Matrix -->
+      <section class="surface-card" aria-labelledby="ratio-matrix-heading">
+        <p class="eyebrow">Quick-Reference Table</p>
+        <h2 id="ratio-matrix-heading" style="font-size: 1.45rem; margin-bottom: 16px;">Coffee-to-Water Ratio Matrix</h2>
+
+        <div class="ratio-table-wrap">
+          <table class="ratio-table" id="ratio-matrix-table">
+            <thead>
+              <tr>
+                <th>Coffee Dose</th>
+                <th>Bloom (3&times;)</th>
+                <th>Rich (1:15)</th>
+                <th>Balanced (1:16)</th>
+                <th>Bright (1:17)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row-dose="12">
+                <td>12g</td>
+                <td>36g</td>
+                <td>180g</td>
+                <td>192g</td>
+                <td>204g</td>
+              </tr>
+              <tr data-row-dose="15">
+                <td>15g</td>
+                <td>45g</td>
+                <td>225g</td>
+                <td>240g</td>
+                <td>255g</td>
+              </tr>
+              <tr data-row-dose="18">
+                <td>18g</td>
+                <td>54g</td>
+                <td>270g</td>
+                <td>288g</td>
+                <td>306g</td>
+              </tr>
+              <tr data-row-dose="20">
+                <td>20g</td>
+                <td>60g</td>
+                <td>300g</td>
+                <td>320g</td>
+                <td>340g</td>
+              </tr>
+              <tr data-row-dose="24">
+                <td>24g</td>
+                <td>72g</td>
+                <td>360g</td>
+                <td>384g</td>
+                <td>408g</td>
+              </tr>
+              <tr data-row-dose="30">
+                <td>30g</td>
+                <td>90g</td>
+                <td>450g</td>
+                <td>480g</td>
+                <td>510g</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>Morning Bloom &mdash; Printable V60 Brew Cheat Sheet</span>
+      <div class="footer-links">
+        <a href="/">&larr; Return to Brew Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ROAST_META = {
+        light: { label: 'Light Roast', temp: '94°C / 201°F' },
+        medium: { label: 'Medium Roast', temp: '92°C / 198°F' },
+        dark: { label: 'Dark Roast', temp: '88°C / 190°F' }
+      };
+
+      // 1. Populate Order / Reference ID & UTC Timestamp
+      const evt = window.MORNING_BLOOM_EVENT || {};
+      const orderIdEl = document.getElementById('order-id-display');
+      const timeEl = document.getElementById('order-time-display');
+      if (orderIdEl && evt.orderId) orderIdEl.textContent = evt.orderId;
+      if (timeEl && evt.timestamp) timeEl.textContent = evt.timestamp;
+
+      // 2. Show placeholder notice ONLY if tag placeholders have not been swapped yet
+      // (Split sentinel strings so global find-and-replace only replaces the real tag literals.)
+      const missing = [];
+      if ((evt.adsTagId || '').includes('AW-' + 'XXXXXXXXX')) missing.push('AW-' + 'XXXXXXXXX');
+      if ((evt.conversionSendTo || '').includes('CONVERSION_' + 'LABEL')) missing.push('CONVERSION_' + 'LABEL');
+      if ((evt.ga4Id || '').includes('G-' + 'YYYYYYYYYY')) missing.push('G-' + 'YYYYYYYYYY (optional GA4)');
+
+      if (missing.length > 0) {
+        const noticeEl = document.getElementById('tag-setup-notice');
+        const listEl = document.getElementById('notice-missing-list');
+        if (listEl) listEl.textContent = missing.join(', ');
+        if (noticeEl) noticeEl.hidden = false;
+      }
+
+      // 3. Personalize printable sheet from non-PII recipe query params (?dose=15&ratio=16&roast=light)
+      const params = new URLSearchParams(window.location.search);
+      const rawDose = Number(params.get('dose'));
+      const rawRatio = Number(params.get('ratio'));
+      const rawRoast = params.get('roast');
+
+      const dose = Number.isFinite(rawDose) && rawDose >= 12 && rawDose <= 36 ? Math.round(rawDose) : 15;
+      const ratio = [15, 16, 17].includes(rawRatio) ? rawRatio : 16;
+      const roastKey = Object.prototype.hasOwnProperty.call(ROAST_META, rawRoast) ? rawRoast : 'light';
+      const roast = ROAST_META[roastKey];
+
+      const totalWater = dose * ratio;
+      const bloom = Math.min(Math.round(dose * 3), Math.round(totalWater * 0.25));
+      const pour1 = Math.round(totalWater * 0.6);
+      const pour2 = Math.round(totalWater * 0.82);
+
+      const subtitleEl = document.getElementById('sheet-subtitle');
+      if (subtitleEl) {
+        subtitleEl.textContent = `Personalized for ${dose}g coffee · ${totalWater}g water (1:${ratio}) · ${roast.label} (${roast.temp})`;
+      }
+
+      const stageVals = [bloom, pour1, pour2, totalWater];
+      stageVals.forEach((grams, idx) => {
+        const el = document.getElementById(`sheet-stage-${idx}`);
+        if (el) el.textContent = `${grams}g`;
+      });
+
+      const matchingRow = document.querySelector(`#ratio-matrix-table tr[data-row-dose="${dose}"]`);
+      if (matchingRow) matchingRow.classList.add('is-highlighted');
+
+      // 4. Copy Order ID & Print Buttons
+      const btnCopy = document.getElementById('btn-copy-order-id');
+      const feedback = document.getElementById('copy-feedback');
+      if (btnCopy && evt.orderId) {
+        btnCopy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(evt.orderId);
+            if (feedback) {
+              feedback.classList.add('is-visible');
+              window.setTimeout(() => feedback.classList.remove('is-visible'), 2000);
+            }
+          } catch (_err) {
+            // Fallback selection if clipboard API is unavailable
+            const range = document.createRange();
+            range.selectNodeContents(orderIdEl);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        });
+      }
+
+      const btnPrint = document.getElementById('btn-print-sheet');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', () => window.print());
+      }
+    })();
+  </script>
+</body>
+</html>
